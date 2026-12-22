@@ -46,4 +46,4 @@ docker build --target prod -t ishinoame-api .      # gunicorn image
 
 ## CI/CD
 
-GitHub Actions (`.github/workflows/pipeline.yml`) on push and pull request to `main` and `dev`: lint (ruff), tests (pytest with a Postgres service), then on push a production image is published to GHCR and an email reports the result. Required repository secrets for the email: `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_TO`.
+GitHub Actions (`.github/workflows/pipeline.yml`) on push and pull request to `main` and `dev`: lint (ruff), tests (pytest with a Postgres service), then on push a production image is published to GHCR.

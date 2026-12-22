@@ -66,19 +66,3 @@ jobs:
           target: prod
           push: true
           tags: ${{ steps.meta.outputs.tags }}
-
-  notify:
-    needs: [lint, test, publish]
-    if: always() && github.event_name == 'push'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
-          to: ${{ secrets.MAIL_TO }}
-          from: IshiNoAme CI
-          subject: "ishinoame-api ${{ github.ref_name }}"
-          body: "lint ${{ needs.lint.result }}, test ${{ needs.test.result }}, publish ${{ needs.publish.result }}"
